@@ -76,8 +76,7 @@ class Documents extends Component
      */
     public function create()
     {
-       
-        Flux::modal('modal-document-create')->show();
+        Flux::modal('modal-document-client-create')->show();
     }
 
 
@@ -128,7 +127,7 @@ class Documents extends Component
 
         $this->resetData();
 
-        Flux::modal('modal-document-create')->close();
+        Flux::modal('modal-document-client-create')->close();
  
       
     }

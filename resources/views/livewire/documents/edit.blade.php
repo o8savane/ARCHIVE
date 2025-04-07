@@ -1,4 +1,4 @@
-<flux:modal name="modal-admin-document-edit" class="md:w-170" variant="flyout">
+<flux:modal name="modal-document-edit" class="md:w-170" variant="flyout">
     <div class="space-y-6">
         <div>
             <flux:heading size="lg">Mise à jour des documents</flux:heading>

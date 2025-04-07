@@ -5,12 +5,14 @@
         <flux:heading size="xl" level="1" >{{ __('Liste des documents') }}</flux:heading>
     </div>
     <div>
+
+        <flux:modal.trigger name="modal-document-client-create">
+            <flux:button variant="primary" icon="plus">Ajouter un utilisateur</flux:button>
+        </flux:modal.trigger>
   
-        @include('livewire.admin.documents.edit')
-        @include('livewire.admin.documents.show')
-        @include('livewire.admin.documents.validation')
-        @include('livewire.admin.documents.boite')
-        @include('livewire.admin.documents.sortie')
+        @include('livewire.documents.create')
+        @include('livewire.documents.edit')
+        @include('livewire.documents.show')
 
     </div>
 </div>
@@ -55,9 +57,6 @@
                     #
                 </th>
                 <th scope="col" class="px-6 py-3">
-                    Client
-                </th>
-                <th scope="col" class="px-6 py-3">
                     Nom document
                 </th>
                 <th scope="col" class="px-6 py-3">
@@ -69,7 +68,7 @@
                 <th scope="col" class="px-6 py-3">
                     Date
                 </th>
-                <th scope="col" class="px-6 py-3">
+                <th scope="col">
                     Actions
                 </th>
             </tr>
@@ -82,12 +81,6 @@
                     {{ $document->id }}
                 </td>
 
-                <td class="px-6 py-4 font-bold">
-                    <flux:badge color="blue" >
-                    {{  $document->client->nom }}
-                    </flux:badge>
-                 </td>
-               
                 <td class="px-6 py-4">
                     <a href="#" wire:click="show({{ $document->id }})">
                         {{ $document->nom }}
@@ -103,31 +96,17 @@
                
                  <td class="px-6 py-4 flex items-center">
                     <x-document-status  status=" {{ $document->status }}" />
-                        @if($document->status==0)
-                        <a href="#" wire:click="validation({{ $document->id }})" >
-                        <flux:icon icon="check-circle" class="mx-2"></flux:icon>
-                       </a>
-                       @endif
                  </td>
 
                  <td class="px-6 py-4">
                         {{ $document->created_at->format('d/m/Y à H:i') }}
                  </td>
                
-                <td style="width:120px">
+                <td style="width:60px">
 
                     <a href="#" title="Editer les information"  wire:click="edit({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
                         <flux:badge color="green" icon="pencil"></flux:badge>
                     </a>
-
-                    <a href="#" title="Ajouter dans la boite"  wire:click="boitedocument({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
-                        <flux:badge color="orange"  icon="archive-box"></flux:badge>
-                    </a>
-
-                    <a href="#" title="Sortie de dossiers"  wire:click="sortiecreate({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
-                        <flux:badge color="blue"  icon="folder"></flux:badge>
-                    </a>
-
 
                 </td>
             </tr>
