@@ -7,12 +7,14 @@
     <div>
 
         <flux:modal.trigger name="modal-document-client-create">
-            <flux:button variant="primary" icon="plus">Ajouter un utilisateur</flux:button>
+            <flux:button variant="primary" icon="plus">Ajouter des documents</flux:button>
         </flux:modal.trigger>
   
         @include('livewire.documents.create')
         @include('livewire.documents.edit')
         @include('livewire.documents.show')
+        @include('livewire.documents.demande')
+        @include('livewire.documents.user')
 
     </div>
 </div>
@@ -102,11 +104,21 @@
                         {{ $document->created_at->format('d/m/Y à H:i') }}
                  </td>
                
-                <td style="width:60px">
+                <td style="width:130px">
 
                     <a href="#" title="Editer les information"  wire:click="edit({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
                         <flux:badge color="green" icon="pencil"></flux:badge>
                     </a>
+
+                    <a href="#" title="demander le document"  wire:click="demande({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <flux:badge color="blue" icon="truck"></flux:badge>
+                    </a>
+
+                    @can('client')
+                    <a href="#" title="Autorisation"  wire:click="autorisation({{ $document->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <flux:badge color="primary" icon="lock-closed"></flux:badge>
+                    </a>
+                    @endcan
 
                 </td>
             </tr>

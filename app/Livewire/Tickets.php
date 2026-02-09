@@ -127,7 +127,6 @@ class Tickets extends Component
     public function update()
     {
         $data = $this->validate([
-            'nom' => ['required'],
             'description' => ['required']
         ]);
 

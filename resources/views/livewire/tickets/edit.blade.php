@@ -7,8 +7,6 @@
         <div>
             <form wire:submit="update"  wire:ignore.self>
 
-              <flux:input wire:model="nom" type="text" multiple label="Nom" class="mb-3" placeholder="Nom" />
-
               <flux:textarea rows="3" wire:model="description" type="text" multiple label="Description" class="mb-3" placeholder="Desciption" />
 
     

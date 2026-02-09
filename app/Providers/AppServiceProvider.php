@@ -29,12 +29,12 @@ class AppServiceProvider extends ServiceProvider
             return $user->role == UserStatus::Client;
         });
 
-        Gate::define('operteur', function ($user) {
+        Gate::define('operateur', function ($user) {
             return $user->role == UserStatus::Operateur;
         });
 
         Gate::define('user', function ($user) {
-            return $user->role == UserStatus::User;
+            return $user->role == UserStatus::User ;
         });
 
 

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::get('/',[DashboardConttoler::class,'index'])
-->middleware(['auth', 'verified'])
+->middleware(['auth', 'verified','expire'])
 ->name('home');
 
 Route::get('dashboard', [DashboardConttoler::class,'index'])
@@ -48,16 +48,16 @@ Route::get('admin/users', AdminUsers::class)->middleware(['auth', 'verified','ad
 Route::get('admin/clients', Clients::class)->middleware(['auth', 'verified','admin'])->name('admin.clients.index');
 
 //admin-boite
-Route::get('admin/boites', AdminBoites::class)->middleware(['auth', 'verified','admin'])->name('admin.boites.index');
+Route::get('admin/boites', AdminBoites::class)->middleware(['auth', 'verified','operateur'])->name('admin.boites.index');
 
 //admin-document
-Route::get('admin/documents', AdminDocuments::class)->middleware(['auth', 'verified','admin'])->name('admin.documents.index');
+Route::get('admin/documents', AdminDocuments::class)->middleware(['auth', 'verified','operateur'])->name('admin.documents.index');
 
 //admin-document
-Route::get('admin/sorties', AdminSorties::class)->middleware(['auth', 'verified','admin'])->name('admin.sorties.index');
+Route::get('admin/sorties', AdminSorties::class)->middleware(['auth', 'verified','operateur'])->name('admin.sorties.index');
 
 //admin-ticket
-Route::get('admin/tickets', AdminTickets::class)->middleware(['auth', 'verified','admin'])->name('admin.tickets.index');
+Route::get('admin/tickets', AdminTickets::class)->middleware(['auth', 'verified','operateur'])->name('admin.tickets.index');
 
 /*
    ESPACE CLIENT ROUTES
@@ -67,14 +67,14 @@ Route::get('admin/tickets', AdminTickets::class)->middleware(['auth', 'verified'
 Route::get('client/agences', Agences::class)->middleware(['auth', 'verified','client'])->name('agence.index');
 
 //boites
-Route::get('client/boites', Boites::class)->middleware(['auth', 'verified','client'])->name('boite.index');
+Route::get('client/boites', Boites::class)->middleware(['auth', 'verified','user'])->name('boite.index');
 
 //document
-Route::get('client/documents', Documents::class)->middleware(['auth', 'verified','client'])->name('document.index');
+Route::get('client/documents', Documents::class)->middleware(['auth', 'verified','user'])->name('document.index');
 
 //users
 Route::get('client/users', Users::class)->middleware(['auth', 'verified','client'])->name('users.index');
 
 
-//users
-Route::get('client/tickets', Tickets::class)->middleware(['auth', 'verified','client'])->name('tickets.index');
+//demande
+Route::get('client/tickets', Tickets::class)->middleware(['auth', 'verified','user'])->name('tickets.index');

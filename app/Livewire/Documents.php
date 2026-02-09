@@ -4,7 +4,9 @@ namespace App\Livewire;
 
 use Flux\Flux;
 
+use App\Models\User;
 use App\Models\Agence;
+use App\Models\Ticket;
 use Livewire\Component;
 use App\Models\Document;
 use Livewire\Attributes\Url;
@@ -21,6 +23,7 @@ class Documents extends Component
 
     
     public  $nom = '';
+
 
     public  $photo ;
 
@@ -41,7 +44,9 @@ class Documents extends Component
 
     public  $url = '';
 
-     public  $agences = '';
+    public  $agences = '';
+
+    public  $users = "";
 
 
     public  $seletedid=0;
@@ -218,4 +223,83 @@ class Documents extends Component
         Flux::modal('modal-document-show')->show();
        
     }
+
+
+
+
+    //demande de documents
+
+      /**
+     * demande
+     */
+    public function demande($id)
+    {
+        $this->seletedid=$id;   
+        $document=Document::with('client','user')->findorfail($id);
+        $this->url=$document->url;
+        Flux::modal('modal-ticket-create')->show();
+    }
+
+     
+    /**
+     * demande store
+     */
+    public function demandestore(): void
+    {
+        $data = $this->validate([
+            'description' => ['required']
+        ]);
+
+        $data['nom'] = "Demande du document #". $this->seletedid;
+        $data['user_id'] = Auth::user()->id;
+        $data['client_id'] = Auth::user()->client_id;
+       
+
+        $ticket = Ticket::create($data);
+
+        $this->resetData();
+
+        Flux::modal('modal-ticket-create')->close();
+
+        session()->flash('success', 'Votre demande est enregistrée, sous le Ticket numero :  '.$ticket->id.' .');
+ 
+    }
+
+   //Autorisation
+
+   /**
+     * autorisation
+     */
+    public function autorisation($id) 
+    {   
+         $document=Document::findorfail($id);
+         $this->seletedid=$id;
+         $this->url=$document->url;
+         $this->users=User::where('client_id',Auth::user()->client_id)->where('role','user')->get();
+         Flux::modal('modal-document-user')->show();
+    }
+
+     /**
+     * autorisation save
+     */
+    public function autorisationsave($id) 
+    {   
+        
+        $user=User::findorfail($id);
+        
+        $user->documentuser()->toggle($this->seletedid);
+        
+        session()->flash('success', 'Autorisation de  :  '.$user->name.' enregistrée avec succes.');
+
+    }
+
+
+    public function isUserdocument($user,$document)
+    {
+       return $user->documentuser()->wherePivot('user_id',$user)->wherePivot('docuemnt_id',$document)->exists();
+    }
+
+
+
+
 }

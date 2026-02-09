@@ -42,4 +42,11 @@ class Document extends Model
 
 
 
+    public function documentuser()
+    {
+        return $this->belongsToMany(User::class,'document_users');
+    }
+
+
+
 }

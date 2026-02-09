@@ -46,6 +46,11 @@ class User extends Authenticatable
         return $this->belongsToMany(User::class,'boite_users')->wherePivot('boite_id',$boite)->count();
     }
 
+    public function isdocumentuser($document)
+    {
+        return $this->belongsToMany(User::class,'document_users')->wherePivot('document_id',$document)->count();
+    }
+
 
     public function client()
     {
@@ -57,6 +62,12 @@ class User extends Authenticatable
     public function boiteuser()
     {
         return $this->belongsToMany(Boite::class,'boite_users')->withPivot('user_id','boite_id');
+    }
+
+
+    public function documentuser()
+    {
+        return $this->belongsToMany(Document::class,'document_users')->withPivot('user_id','document_id');
     }
 
 

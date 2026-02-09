@@ -17,21 +17,38 @@
                     
                 @can("admin")
                   <flux:navlist.group :heading="__('Espace Administrateur')" class="grid">
-                   <flux:navlist.item icon="user-group" :href="route('admin.users.index')" :current="request()->routeIs('admin.users.index')" wire:navigate>{{ __('Liste des Utilisateurs') }}</flux:navlist.item>
                    <flux:navlist.item icon="user" :href="route('admin.clients.index')" :current="request()->routeIs('admin.clients.index')" wire:navigate>{{ __('Liste  des Clients') }}</flux:navlist.item>
+                   <flux:navlist.item icon="user-group" :href="route('admin.users.index')" :current="request()->routeIs('admin.users.index')" wire:navigate>{{ __('Liste des Utilisateurs') }}</flux:navlist.item>
                    <flux:navlist.item icon="archive-box" :href="route('admin.boites.index')" :current="request()->routeIs('admin.boites.index')" wire:navigate>{{ __('Liste  des Boites') }}</flux:navlist.item>
                    <flux:navlist.item icon="folder" :href="route('admin.documents.index')" :current="request()->routeIs('admin.documents.index')" wire:navigate>{{ __('Documents Numerisés') }}</flux:navlist.item>
                    <flux:navlist.item icon="truck" :href="route('admin.sorties.index')" :current="request()->routeIs('admin.sorties.index')" wire:navigate>{{ __('Sorties des Documents') }}</flux:navlist.item>
                    <flux:navlist.item icon="computer-desktop" :href="route('admin.tickets.index')" :current="request()->routeIs('admin.tickets.index')" wire:navigate>{{ __('Liste des Demandes') }}</flux:navlist.item>
                  </flux:navlist.group>
-                  @endcan
+                @endcan
+
+                @can("operateur")
+                  <flux:navlist.group :heading="__('Espace Operateur')" class="grid">
+                   <flux:navlist.item icon="archive-box" :href="route('admin.boites.index')" :current="request()->routeIs('admin.boites.index')" wire:navigate>{{ __('Liste  des Boites') }}</flux:navlist.item>
+                   <flux:navlist.item icon="folder" :href="route('admin.documents.index')" :current="request()->routeIs('admin.documents.index')" wire:navigate>{{ __('Documents Numerisés') }}</flux:navlist.item>
+                   <flux:navlist.item icon="truck" :href="route('admin.sorties.index')" :current="request()->routeIs('admin.sorties.index')" wire:navigate>{{ __('Sorties des Documents') }}</flux:navlist.item>
+                   <flux:navlist.item icon="computer-desktop" :href="route('admin.tickets.index')" :current="request()->routeIs('admin.tickets.index')" wire:navigate>{{ __('Liste des Demandes') }}</flux:navlist.item>
+                 </flux:navlist.group>
+                @endcan
 
                 @can("client")
                 <flux:navlist.group :heading="__('Espace Client')" class="grid">
+                    <flux:navlist.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.index')" wire:navigate>{{ __('Liste des Utilisateurs') }}</flux:navlist.item>
                     <flux:navlist.item icon="building-office" :href="route('agence.index')" :current="request()->routeIs('agence.index')" wire:navigate>{{ __('Liste des Agences') }}</flux:navlist.item>
                     <flux:navlist.item icon="archive-box" :href="route('boite.index')" :current="request()->routeIs('boite.index')" wire:navigate>{{ __('Liste des Boites') }}</flux:navlist.item>
                     <flux:navlist.item icon="folder" :href="route('document.index')" :current="request()->routeIs('document.index')" wire:navigate>{{ __('Doucments Numerisés') }}</flux:navlist.item>
-                    <flux:navlist.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.index')" wire:navigate>{{ __('Liste des Utilisateurs') }}</flux:navlist.item>
+                    <flux:navlist.item icon="computer-desktop" :href="route('tickets.index')" :current="request()->routeIs('tickets.index')" wire:navigate>{{ __('Liste des Demandes') }}</flux:navlist.item>
+                </flux:navlist.group>
+                @endcan
+
+                @can("user")
+                <flux:navlist.group :heading="__('Espace Utilisateur')" class="grid">
+                    <flux:navlist.item icon="archive-box" :href="route('boite.index')" :current="request()->routeIs('boite.index')" wire:navigate>{{ __('Liste des Boites') }}</flux:navlist.item>
+                    <flux:navlist.item icon="folder" :href="route('document.index')" :current="request()->routeIs('document.index')" wire:navigate>{{ __('Doucments Numerisés') }}</flux:navlist.item>
                     <flux:navlist.item icon="computer-desktop" :href="route('tickets.index')" :current="request()->routeIs('tickets.index')" wire:navigate>{{ __('Liste des Demandes') }}</flux:navlist.item>
                 </flux:navlist.group>
                 @endcan

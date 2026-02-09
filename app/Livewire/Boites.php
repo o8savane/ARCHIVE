@@ -108,7 +108,6 @@ class Boites extends Component
 
 
 
-
     /**
      * Store
      */

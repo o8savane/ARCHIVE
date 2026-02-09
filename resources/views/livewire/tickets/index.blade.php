@@ -6,11 +6,6 @@
     </div>
     <div>
         
-            <a href="#" wire:click="create()" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
-                <flux:button variant="primary" icon="plus">ajouter un ticket</flux:button>
-            </a>
-       
-        @include('livewire.tickets.create')
         @include('livewire.tickets.edit')
         @include('livewire.tickets.show')
     </div>
@@ -84,7 +79,8 @@
                 </td>
                
                 <td class="px-6 py-4">
-                    <a href="#" wire:click="show({{ $ticket->id }})">
+                    <a href="#" wire:click="show({{ $ticket->id }})" class="flex align-content-center items-center" >
+                        <flux:icon.folder variant="solid" size="5" class="mx-1"/>
                         {{ $ticket->nom }}
                     </a>
                 </td>
@@ -104,10 +100,14 @@
                         {{ $ticket->created_at->format('d/m/Y à H:i') }}
                  </td>
                
-                <td style="width:30px">
+                <td style="width:80px">
                     
                     <a href="#" title="Editer" wire:click="edit({{ $ticket->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
                         <flux:badge color="green" icon="pencil"></flux:badge>
+                    </a>
+
+                    <a href="#" title="Voir" wire:click="show({{ $ticket->id }})" class="font-medium text-blue-600 dark:text-blue-500 hover:underline">
+                        <flux:badge color="yellow" icon="eye"></flux:badge>
                     </a>
 
                 </td>

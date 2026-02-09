@@ -1,13 +1,12 @@
 <flux:modal name="modal-ticket-create" class="md:w-120" variant="flyout">
     <div class="space-y-6">
         <div>
-            <flux:heading size="lg">Nouveau Ticket</flux:heading>
+            <flux:heading size="lg">Demande de document</flux:heading>
         </div>
+        <hr>
 
-       <form wire:submit="store" class="mt-2" wire:ignore.self>
+       <form wire:submit="demandestore" class="mt-2" wire:ignore.self>
 
-
-            <flux:input wire:model="nom" type="text" multiple label="Nom" class="mb-3" placeholder="Nom" />
 
             <flux:textarea wire:model="description" type="text"  label="Description" class="mb-3" placeholder="Desciption" />
 
@@ -23,6 +22,10 @@
 
 
        </form>
+
+       <hr>
+
+       <iframe src="{{ Storage::url($url)}}" frameborder="0" width="100%" height="500"></iframe>
 
     </div>
 </flux:modal>
