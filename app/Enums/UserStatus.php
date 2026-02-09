@@ -8,4 +8,5 @@ enum UserStatus: string
     case User = 'user';
     case Operateur = 'operateur';
     case Client = 'client';
+    
 }
